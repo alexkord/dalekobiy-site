@@ -16,7 +16,7 @@
 <!-- ============================== UK ============================== -->
 <section id="uk" lang="uk">
 <h1>Політика конфіденційності</h1>
-<p class="meta">Застосунок «ДалекоБій» для Android · чинна з 2 грудня 2026 року</p>
+<p class="meta">Застосунок «ДалекоБій» для Android · чинна з 10 грудня 2026 року</p>
 
 <h2>Хто ми</h2>
 <p>«ДалекоБій» — застосунок для водіїв вантажівок: режим праці та відпочинку, маршрут для вантажівки, карта стоянок і АЗС, повітряні тривоги, комендантська година, черги на кордоні та спільнота водіїв. Розробник — <span class="fill">Олег Чередниченко</span>. Питання щодо даних і запити на видалення: <a class="fill" href="mailto:oleg.a.cherednichenko@gmail.com">oleg.a.cherednichenko@gmail.com</a>.</p>
@@ -29,16 +29,17 @@
 </ul>
 
 <h2>Що зберігається лише на телефоні</h2>
-<p>Журнал режимів (кермування, інша робота, відпочинок), ваші машини та їхні параметри, налаштування, фото водія, поточний маршрут і завантажені офлайн-карти. Ми їх не отримуємо. Вони видаляються разом із застосунком.</p>
+<p>Журнал режимів (кермування, інша робота, відпочинок), налаштування, фото водія, поточний маршрут і завантажені офлайн-карти. Ми їх не отримуємо. Вони видаляються разом із застосунком. Ваші машини теж зберігаються лише на телефоні, доки ви не ввійшли в акаунт (див. нижче).</p>
 
 <h2>Місцезнаходження</h2>
 <p>Застосунок використовує GPS, щоб показати вас на карті, вести навігацією, самостійно вмикати режим «Кермування», коли вантажівка рушає, і попереджати про тривоги та комендантську годину на маршруті. Під час поїздки це працює й тоді, коли екран вимкнено: тоді в шторці видно сповіщення. Координати обробляються на телефоні. На сервер вони потрапляють лише у випадках, описаних нижче: коли ви показуєте себе на карті водіїв, ставите позначку на дорозі або будуєте маршрут.</p>
 
 <h2>Акаунт (за бажанням)</h2>
-<p>Вхід — кодом на email або через Google. Сервер застосунку працює на платформі Supabase (supabase.com), яка обробляє дані за нашим дорученням. Там зберігаються:</p>
+<p>Вхід — за email і паролем (код підтвердження надходить на email під час реєстрації та скидання пароля) або через Google. Сервер застосунку працює на платформі Supabase (supabase.com), яка обробляє дані за нашим дорученням. Там зберігаються:</p>
 <ul>
-  <li><b>Дані входу:</b> email. Під час входу через Google — також ідентифікатор акаунта Google та ім’я і посилання на фото, які передає Google.</li>
+  <li><b>Дані входу:</b> email і пароль — сервер зберігає лише його захищений хеш, а не сам пароль. Під час входу через Google — також ідентифікатор акаунта Google та ім’я і посилання на фото, які передає Google.</li>
   <li><b>Профіль:</b> ім’я, нікнейм, країна, рік народження — те, що ви вказали.</li>
+  <li><b>Машини:</b> назва, номери тягача й причепа, розміри й вага — щоб після входу на іншому телефоні вони з’явилися знову. Їх бачите лише ви.</li>
   <li><b>Карта водіїв</b> — лише коли ви ввімкнули «Показувати мене»: нікнейм, країна, статус («їду на завантаження», «порожняком», «потрібна допомога» з причиною, «на стоянці — готовий до спілкування» тощо), чи рухаєтесь ви, і місце, округлене приблизно до 100 м. Це бачать інші водії, які теж показують себе. Через 30 хвилин без оновлення вас не видно; коли ви вимикаєте показ, запис видаляється.</li>
   <li><b>Повідомлення:</b> текст, час, позначка «прочитано», а також блокування і скарги, які ви надіслали.</li>
   <li><b>Групи поїздки:</b> назва, учасники (їхні імена), точки маршруту, повідомлення в груповому чаті.</li>
@@ -49,11 +50,12 @@
 <p>Деякі функції звертаються до відкритих сервісів напряму з телефону. Вони отримують ваш IP-адресу та сам запит, але не ваш акаунт:</p>
 <ul>
   <li><b>OpenFreeMap</b> (tiles.openfreemap.org) — фрагменти карти для видимої області.</li>
-  <li><b>Photon</b> (komoot) і <b>Nominatim</b> (OpenStreetMap Foundation) — пошук міст і адрес: текст запиту й приблизна область пошуку.</li>
+  <li><b>Пошук міст і адрес</b> іде через наш сервер (Supabase): він передає текст запиту й місце, біля якого шукати (округлене приблизно до 1 км), сервісу <b>Geoapify</b> (geoapify.com), а якщо той недоступний — <b>Photon</b> (komoot) або <b>Nominatim</b> (OpenStreetMap Foundation). Ці сервіси бачать адресу нашого сервера, а не вашу. Запитів ми не записуємо: відповіді лише тримаються до 10 хвилин у пам’яті сервера, щоб повторний пошук був швидшим. Якщо наш сервер не відповідає, телефон звертається до Photon або Nominatim напряму.</li>
   <li><b>Сервер маршрутів</b> (Valhalla): точки маршруту та параметри вантажівки (висота, вага, довжина тощо). Це наш сервер або публічний сервер спільноти OpenStreetMap, якщо він обраний у налаштуваннях.</li>
   <li><b>alerts.in.ua</b> — дані про тривоги отримує наш сервер; від телефону туди нічого не передається.</li>
   <li><b>єЧерга</b> (echerha.gov.ua) — відкривається в браузері за вашим натисканням.</li>
   <li><b>Google</b> — лише під час входу через Google.</li>
+  <li><b>Google Play</b> — застосунок питає Google Play, чи вийшла нова версія, щоб запропонувати оновлення.</li>
 </ul>
 
 <h2>Звіти про збої</h2>
@@ -66,7 +68,7 @@
 <p>Дані акаунта зберігаються, доки існує акаунт. Місце на карті водіїв — доки ввімкнено показ. Тимчасові позначки на дорогах зникають з карти за правилами виду; постійні (небезпечна стоянка, низький міст тощо) лишаються, доки автор їх не видалить. Усі вони видаляються разом з акаунтом автора.</p>
 
 <h2>Видалення акаунта</h2>
-<p>У застосунку: вкладка <b>Ще</b> (налаштування) <b>→ Акаунт → Видалити акаунт → Видалити назавжди</b>. Одразу видаляються акаунт і все пов’язане з ним на сервері: профіль, місце на карті, повідомлення, блокування й скарги, створені вами групи (з їхніми учасниками й чатом), участь у групах, позначки на дорогах і голоси. На телефоні стираються ім’я, нікнейм, вік, фото, журнал режимів і маршрут. Без застосунку — див. <a href="delete-account.html">сторінку видалення акаунта</a>.</p>
+<p>У застосунку: вкладка <b>Ще</b> (налаштування) <b>→ Акаунт → Видалити акаунт → Видалити назавжди</b>. Одразу видаляються акаунт і все пов’язане з ним на сервері: профіль, машини, місце на карті, повідомлення, блокування й скарги, створені вами групи (з їхніми учасниками й чатом), участь у групах, позначки на дорогах і голоси. На телефоні стираються ім’я, нікнейм, вік, фото, машини, журнал режимів і маршрут. Ті самі дані стираються з телефона, коли ви виходите з акаунта: профіль і машини повернуться після нового входу, журнал режимів — ні. Без застосунку — див. <a href="delete-account.html">сторінку видалення акаунта</a>.</p>
 
 <h2>Безпека</h2>
 <p>Обмін із сервером іде лише через HTTPS. Доступ до даних на сервері обмежено правилами бази: кожен водій бачить лише те, що йому дозволено (свої повідомлення, водіїв, які показують себе, позначки на дорогах).</p>
@@ -84,7 +86,7 @@
 <!-- ============================== RU ============================== -->
 <section id="ru" lang="ru">
 <h1>Политика конфиденциальности</h1>
-<p class="meta">Приложение «ДалекоБій» для Android · действует с 2 декабря 2026 года</p>
+<p class="meta">Приложение «ДалекоБій» для Android · действует с 10 декабря 2026 года</p>
 
 <h2>Кто мы</h2>
 <p>«ДалекоБій» — приложение для водителей грузовиков: режим труда и отдыха, маршрут для грузовика, карта стоянок и АЗС, воздушные тревоги, комендантский час, очереди на границе и сообщество водителей. Разработчик — <span class="fill">Олег Чередниченко</span>. Вопросы о данных и запросы на удаление: <a class="fill" href="mailto:oleg.a.cherednichenko@gmail.com">oleg.a.cherednichenko@gmail.com</a>.</p>
@@ -97,16 +99,17 @@
 </ul>
 
 <h2>Что хранится только на телефоне</h2>
-<p>Журнал режимов (вождение, другая работа, отдых), ваши машины и их параметры, настройки, фото водителя, текущий маршрут и скачанные офлайн-карты. Мы их не получаем. Они удаляются вместе с приложением.</p>
+<p>Журнал режимов (вождение, другая работа, отдых), настройки, фото водителя, текущий маршрут и скачанные офлайн-карты. Мы их не получаем. Они удаляются вместе с приложением. Ваши машины тоже хранятся только на телефоне, пока вы не вошли в аккаунт (см. ниже).</p>
 
 <h2>Местоположение</h2>
 <p>Приложение использует GPS, чтобы показать вас на карте, вести навигацией, самостоятельно включать режим «Вождение», когда грузовик трогается, и предупреждать о тревогах и комендантском часе на маршруте. Во время поездки это работает и при выключенном экране: тогда в шторке видно уведомление. Координаты обрабатываются на телефоне. На сервер они попадают только в случаях, описанных ниже: когда вы показываете себя на карте водителей, ставите отметку на дороге или строите маршрут.</p>
 
 <h2>Аккаунт (по желанию)</h2>
-<p>Вход — кодом на email или через Google. Сервер приложения работает на платформе Supabase (supabase.com), которая обрабатывает данные по нашему поручению. Там хранятся:</p>
+<p>Вход — по email и паролю (код подтверждения приходит на email при регистрации и сбросе пароля) или через Google. Сервер приложения работает на платформе Supabase (supabase.com), которая обрабатывает данные по нашему поручению. Там хранятся:</p>
 <ul>
-  <li><b>Данные входа:</b> email. При входе через Google — также идентификатор аккаунта Google и имя и ссылка на фото, которые передаёт Google.</li>
+  <li><b>Данные входа:</b> email и пароль — сервер хранит только его защищённый хеш, а не сам пароль. При входе через Google — также идентификатор аккаунта Google и имя и ссылка на фото, которые передаёт Google.</li>
   <li><b>Профиль:</b> имя, никнейм, страна, год рождения — то, что вы указали.</li>
+  <li><b>Машины:</b> название, номера тягача и прицепа, размеры и вес — чтобы после входа на другом телефоне они появились снова. Их видите только вы.</li>
   <li><b>Карта водителей</b> — только когда вы включили «Показывать меня»: никнейм, страна, статус («еду на загрузку», «порожняком», «нужна помощь» с причиной, «на стоянке — готов к общению» и т. п.), движетесь ли вы, и место, округлённое примерно до 100 м. Это видят другие водители, которые тоже показывают себя. Через 30 минут без обновления вас не видно; когда вы выключаете показ, запись удаляется.</li>
   <li><b>Сообщения:</b> текст, время, отметка «прочитано», а также блокировки и жалобы, которые вы отправили.</li>
   <li><b>Группы поездки:</b> название, участники (их имена), точки маршрута, сообщения в групповом чате.</li>
@@ -117,11 +120,12 @@
 <p>Некоторые функции обращаются к открытым сервисам прямо с телефона. Они получают ваш IP-адрес и сам запрос, но не ваш аккаунт:</p>
 <ul>
   <li><b>OpenFreeMap</b> (tiles.openfreemap.org) — фрагменты карты для видимой области.</li>
-  <li><b>Photon</b> (komoot) и <b>Nominatim</b> (OpenStreetMap Foundation) — поиск городов и адресов: текст запроса и примерная область поиска.</li>
+  <li><b>Поиск городов и адресов</b> идёт через наш сервер (Supabase): он передаёт текст запроса и место, возле которого искать (округлённое примерно до 1 км), сервису <b>Geoapify</b> (geoapify.com), а если тот недоступен — <b>Photon</b> (komoot) или <b>Nominatim</b> (OpenStreetMap Foundation). Эти сервисы видят адрес нашего сервера, а не ваш. Запросы мы не записываем: ответы лишь держатся до 10 минут в памяти сервера, чтобы повторный поиск был быстрее. Если наш сервер не отвечает, телефон обращается к Photon или Nominatim напрямую.</li>
   <li><b>Сервер маршрутов</b> (Valhalla): точки маршрута и параметры грузовика (высота, вес, длина и т. п.). Это наш сервер или публичный сервер сообщества OpenStreetMap, если он выбран в настройках.</li>
   <li><b>alerts.in.ua</b> — данные о тревогах получает наш сервер; с телефона туда ничего не передаётся.</li>
   <li><b>єЧерга</b> (echerha.gov.ua) — открывается в браузере по вашему нажатию.</li>
   <li><b>Google</b> — только при входе через Google.</li>
+  <li><b>Google Play</b> — приложение спрашивает Google Play, вышла ли новая версия, чтобы предложить обновление.</li>
 </ul>
 
 <h2>Отчёты о сбоях</h2>
@@ -134,7 +138,7 @@
 <p>Данные аккаунта хранятся, пока существует аккаунт. Место на карте водителей — пока включён показ. Временные отметки на дорогах исчезают с карты по правилам вида; постоянные (опасная стоянка, низкий мост и т. п.) остаются, пока автор их не удалит. Все они удаляются вместе с аккаунтом автора.</p>
 
 <h2>Удаление аккаунта</h2>
-<p>В приложении: вкладка <b>Ещё</b> (настройки) <b>→ Аккаунт → Удалить аккаунт → Удалить навсегда</b>. Сразу удаляются аккаунт и всё связанное с ним на сервере: профиль, место на карте, сообщения, блокировки и жалобы, созданные вами группы (с их участниками и чатом), участие в группах, отметки на дорогах и голоса. На телефоне стираются имя, никнейм, возраст, фото, журнал режимов и маршрут. Без приложения — см. <a href="delete-account.html#ru">страницу удаления аккаунта</a>.</p>
+<p>В приложении: вкладка <b>Ещё</b> (настройки) <b>→ Аккаунт → Удалить аккаунт → Удалить навсегда</b>. Сразу удаляются аккаунт и всё связанное с ним на сервере: профиль, машины, место на карте, сообщения, блокировки и жалобы, созданные вами группы (с их участниками и чатом), участие в группах, отметки на дорогах и голоса. На телефоне стираются имя, никнейм, возраст, фото, машины, журнал режимов и маршрут. Те же данные стираются с телефона, когда вы выходите из аккаунта: профиль и машины вернутся после нового входа, журнал режимов — нет. Без приложения — см. <a href="delete-account.html#ru">страницу удаления аккаунта</a>.</p>
 
 <h2>Безопасность</h2>
 <p>Обмен с сервером идёт только по HTTPS. Доступ к данным на сервере ограничен правилами базы: каждый водитель видит только то, что ему разрешено (свои сообщения, водителей, которые показывают себя, отметки на дорогах).</p>
@@ -152,7 +156,7 @@
 <!-- ============================== EN ============================== -->
 <section id="en" lang="en">
 <h1>Privacy policy</h1>
-<p class="meta">The «ДалекоБій» (DalekoBiy) Android app · effective 2 December 2026</p>
+<p class="meta">The «ДалекоБій» (DalekoBiy) Android app · effective 10 December 2026</p>
 
 <h2>Who we are</h2>
 <p>DalekoBiy is an app for truck drivers: driving and rest times, truck routing, a map of parkings and fuel stations, air raid alerts, curfew hours, border queues and a community of drivers. Developer: <span class="fill">Олег Чередниченко</span>. Questions about your data and deletion requests: <a class="fill" href="mailto:oleg.a.cherednichenko@gmail.com">oleg.a.cherednichenko@gmail.com</a>.</p>
@@ -165,16 +169,17 @@
 </ul>
 
 <h2>What stays on the phone only</h2>
-<p>The journal of activities (driving, other work, rest), your trucks and their dimensions, settings, the driver photo, the current route and downloaded offline maps. We do not receive them. They are removed with the app.</p>
+<p>The journal of activities (driving, other work, rest), settings, the driver photo, the current route and downloaded offline maps. We do not receive them. They are removed with the app. Your trucks also stay on the phone only until you sign in (see below).</p>
 
 <h2>Location</h2>
 <p>The app uses GPS to show you on the map, to navigate, to switch to "Driving" by itself when the truck moves off, and to warn about alerts and curfew on the route. During a trip this also works with the screen off, with a notification shown. Coordinates are processed on the phone. They reach the server only in the cases below: when you show yourself on the drivers' map, place a road report, or build a route.</p>
 
 <h2>Account (optional)</h2>
-<p>Sign-in is by an emailed code or with Google. The app's server runs on Supabase (supabase.com), which processes data on our behalf. It stores:</p>
+<p>Sign-in is by email and password (a confirmation code is emailed when you register or reset the password) or with Google. The app's server runs on Supabase (supabase.com), which processes data on our behalf. It stores:</p>
 <ul>
-  <li><b>Sign-in data:</b> email. With Google sign-in, also the Google account ID and the name and photo link Google provides.</li>
+  <li><b>Sign-in data:</b> email and password; the server keeps only a secure hash of the password, never the password itself. With Google sign-in, also the Google account ID and the name and photo link Google provides.</li>
   <li><b>Profile:</b> name, nickname, country, year of birth — as you entered them.</li>
+  <li><b>Trucks:</b> name, truck and trailer plates, dimensions and weight, so that they come back when you sign in on another phone. Only you see them.</li>
   <li><b>Drivers' map</b> — only while "Show me" is on: nickname, country, status ("heading to loading", "empty", "need help" with the reason, "at a parking, open to chat" etc.), whether you are moving, and your position rounded to about 100 m. Other drivers who show themselves see this. After 30 minutes without an update you are hidden; turning it off deletes the record.</li>
   <li><b>Messages:</b> text, time, read mark, and the blocks and complaints you send.</li>
   <li><b>Trip groups:</b> name, members (their names), route points, group chat messages.</li>
@@ -185,11 +190,12 @@
 <p>Some features call open services directly from the phone. They receive your IP address and the request itself, not your account:</p>
 <ul>
   <li><b>OpenFreeMap</b> (tiles.openfreemap.org) — map tiles for the area on screen.</li>
-  <li><b>Photon</b> (komoot) and <b>Nominatim</b> (OpenStreetMap Foundation) — searching places: the search text and the rough area.</li>
+  <li><b>Searching places</b> goes through our server (Supabase): it passes the search text and the place to search near (rounded to about 1 km) to <b>Geoapify</b> (geoapify.com), or, when that is down, to <b>Photon</b> (komoot) or <b>Nominatim</b> (OpenStreetMap Foundation). These services see our server's address, not yours. We do not record searches: answers are only kept in the server's memory for up to 10 minutes so that the same search is faster. When our server does not answer, the phone asks Photon or Nominatim directly.</li>
   <li><b>Routing server</b> (Valhalla): route points and the truck's dimensions (height, weight, length etc.). Our server, or the OpenStreetMap community's public one if chosen in Settings.</li>
   <li><b>alerts.in.ua</b> — our server fetches the alerts; nothing goes there from the phone.</li>
   <li><b>єЧерга / eCherha</b> (echerha.gov.ua) — opens in the browser when you tap it.</li>
   <li><b>Google</b> — only for Google sign-in.</li>
+  <li><b>Google Play</b> — the app asks Google Play whether a new version is out, to offer the update.</li>
 </ul>
 
 <h2>Crash reports</h2>
@@ -202,7 +208,7 @@
 <p>Account data is kept while the account exists. A position on the drivers' map is kept while showing is on. Temporary road reports leave the map by their kind's rules; lasting marks (unsafe parking, low bridge etc.) stay until their author deletes them. All are deleted with their author's account.</p>
 
 <h2>Deleting the account</h2>
-<p>In the app: the <b>Ще / Ещё</b> (More, the settings) tab <b>→ Акаунт / Аккаунт</b> (Account) <b>→ Видалити акаунт / Удалить аккаунт</b> (Delete account) <b>→ Видалити назавжди / Удалить навсегда</b> (Delete forever); the app speaks Ukrainian and Russian. This deletes at once the account and everything tied to it on the server: profile, map position, messages, blocks and complaints, the groups you created (with their members and chat), group memberships, road reports and votes. On the phone the name, nickname, age, photo, journal and route are wiped. Without the app, see the <a href="delete-account.html#en">account deletion page</a>.</p>
+<p>In the app: the <b>Ще / Ещё</b> (More, the settings) tab <b>→ Акаунт / Аккаунт</b> (Account) <b>→ Видалити акаунт / Удалить аккаунт</b> (Delete account) <b>→ Видалити назавжди / Удалить навсегда</b> (Delete forever); the app speaks Ukrainian and Russian. This deletes at once the account and everything tied to it on the server: profile, trucks, map position, messages, blocks and complaints, the groups you created (with their members and chat), group memberships, road reports and votes. On the phone the name, nickname, age, photo, trucks, journal and route are wiped. The same is wiped from the phone when you sign out: the profile and trucks come back when you sign in again, the journal does not. Without the app, see the <a href="delete-account.html#en">account deletion page</a>.</p>
 
 <h2>Security</h2>
 <p>All traffic to the server uses HTTPS. Database rules limit what each driver can read: their own messages, drivers who show themselves, road reports.</p>
