@@ -25,3 +25,11 @@ ul, ol { padding-left: 22px; }
 li { margin: 6px 0; }
 .steps li { margin: 10px 0; }
 footer { padding-top: 16px; padding-bottom: 40px; color: var(--muted); font-size: 15px; }
+/* One language at a time (lang.js); all of them without JavaScript. */
+.js main > section[lang] { display: none; border-bottom: 0; }
+.js main > section[lang].on { display: block; }
+nav.langs a[aria-current] { color: var(--text); font-weight: 700; text-decoration: none; }
+.features li { margin: 10px 0; }
+/* Without JavaScript a footer link reads "Видалення акаунта / Удаление аккаунта / …". */
+[data-lang] + [data-lang]::before { content: " / "; }
+.js [data-lang] + [data-lang]::before { content: none; }
